@@ -40,6 +40,90 @@
             <p class="site-meta">qwen.ai/research</p>
           </a>
         </article>
+
+        <article class="site-card">
+          <a
+            href="https://lobste.rs/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="打开 Lobsters（新窗口）"
+          >
+            <SiteCover slug="lobste-rs" alt="Lobsters 网站封面" />
+            <div class="site-title">
+              <img
+                :src="lobstersFavicon"
+                alt=""
+                aria-hidden="true"
+                @error="useFaviconFallback($event, 'lobste.rs')"
+              />
+              <h2>Lobsters</h2>
+            </div>
+            <p class="site-meta">lobste.rs</p>
+          </a>
+        </article>
+
+        <article class="site-card">
+          <a
+            href="https://news.ycombinator.com/news"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="打开 Hacker News（新窗口）"
+          >
+            <SiteCover slug="hacker-news" alt="Hacker News 网站封面" />
+            <div class="site-title">
+              <img
+                :src="hackerNewsFavicon"
+                alt=""
+                aria-hidden="true"
+                @error="useFaviconFallback($event, 'news.ycombinator.com')"
+              />
+              <h2>Hacker News</h2>
+            </div>
+            <p class="site-meta">news.ycombinator.com</p>
+          </a>
+        </article>
+
+        <article class="site-card">
+          <a
+            href="https://developers.openai.com/tracks/building-agents"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="打开 OpenAI Building Agents（新窗口）"
+          >
+            <SiteCover slug="openai-building-agents" alt="OpenAI Building Agents 网站封面" />
+            <div class="site-title">
+              <img
+                :src="openaiBuildingAgentsFavicon"
+                alt=""
+                aria-hidden="true"
+                @error="useFaviconFallback($event, 'developers.openai.com')"
+              />
+              <h2>OpenAI Building Agents</h2>
+            </div>
+            <p class="site-meta">developers.openai.com</p>
+          </a>
+        </article>
+
+        <article class="site-card">
+          <a
+            href="https://mistral.ai/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="打开 Mistral AI（新窗口）"
+          >
+            <SiteCover slug="mistral-ai" alt="Mistral AI 网站封面" />
+            <div class="site-title">
+              <img
+                :src="mistralFavicon"
+                alt=""
+                aria-hidden="true"
+                @error="useFaviconFallback($event, 'mistral.ai')"
+              />
+              <h2>Mistral AI</h2>
+            </div>
+            <p class="site-meta">mistral.ai</p>
+          </a>
+        </article>
         </div>
       </section>
 
@@ -230,6 +314,10 @@ const faviconUrl = (url: string) =>
 
 const claudeFavicon = faviconUrl("https://claude.dev/");
 const qwenFavicon = faviconUrl("https://qwen.ai/research");
+const lobstersFavicon = faviconUrl("https://lobste.rs/");
+const hackerNewsFavicon = faviconUrl("https://news.ycombinator.com/");
+const openaiBuildingAgentsFavicon = faviconUrl("https://developers.openai.com/");
+const mistralFavicon = faviconUrl("https://mistral.ai/");
 const freeEggFavicon = faviconUrl("https://freeegg.top/");
 const designingWaitFavicon = faviconUrl(
   "https://chloemaillot.fr/",
@@ -290,7 +378,7 @@ function useFaviconFallback(event: Event, domain: string) {
 
 .site-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 320px));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -336,6 +424,12 @@ function useFaviconFallback(event: Event, domain: string) {
 .site-card a:hover :deep(.cover-frame) {
   opacity: 0.9;
   transform: scale(0.99);
+}
+
+@media (max-width: 900px) {
+  .site-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 720px) {

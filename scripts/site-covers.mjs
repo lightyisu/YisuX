@@ -19,6 +19,10 @@ const MIN_WIDTH = 600
 const SITES = [
   { slug: 'claude-dev', url: 'https://claude.dev/' },
   { slug: 'qwen-research', url: 'https://qwen.ai/research' },
+  { slug: 'lobste-rs', url: 'https://lobste.rs/' },
+  { slug: 'hacker-news', url: 'https://news.ycombinator.com/news' },
+  { slug: 'openai-building-agents', url: 'https://developers.openai.com/tracks/building-agents' },
+  { slug: 'mistral-ai', url: 'https://mistral.ai/' },
   { slug: 'freeegg-top', url: 'https://freeegg.top/' },
   { slug: 'designing-the-wait', url: 'https://chloemaillot.fr/writing/designing-the-wait' },
   { slug: 'motion-dev', url: 'https://motion.dev/' },
