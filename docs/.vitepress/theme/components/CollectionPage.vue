@@ -1,8 +1,6 @@
 <template>
   <div class="collection-page">
-    <header class="collection-nav">
-      <a class="back-link pill-dark" href="/">返回博客 <span aria-hidden="true">↗</span></a>
-    </header>
+    <SiteNav active="page" />
 
     <main class="collection-main">
       <section class="collection-section">
@@ -307,6 +305,7 @@
 </template>
 
 <script setup lang="ts">
+import SiteNav from "./SiteNav.vue";
 import SiteCover from "./SiteCover.vue";
 
 const faviconUrl = (url: string) =>
@@ -348,14 +347,6 @@ function useFaviconFallback(event: Event, domain: string) {
   color: var(--ink);
   background: var(--paper);
   font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-}
-
-.collection-nav {
-  height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 0 32px;
 }
 
 .collection-main {
@@ -433,11 +424,6 @@ function useFaviconFallback(event: Event, domain: string) {
 }
 
 @media (max-width: 720px) {
-  .collection-nav {
-    height: 66px;
-    padding: 0 18px;
-  }
-
   .collection-main {
     width: calc(100% - 36px);
     padding: 58px 0 80px;
