@@ -28,20 +28,6 @@
     "favicon": "/link-covers/fav/2e1dcc626af62513.webp",
     "fetchedAt": "2026-09-17T09:29:51.629Z"
   },
-  "https://2libra.com/": {
-    "hostname": "2libra.com",
-    "description": null,
-    "publisher": "2libra.com",
-    "logoUrl": null,
-    "finalUrl": "https://2libra.com/",
-    "ok": true,
-    "level": "screenshot",
-    "coverUrl": "https://iad.microlink.io/gbkoQVJLpKNuNUZ-h1mmUh1b0xvq7rbZEqTzKQCLnbX1wSSVLAs5KT3MtGrdHGj8xkZo-uhupkAWmLHFVnX7Tw.png",
-    "title": "2libra.com",
-    "cover": "/link-covers/screenshot-c1b2e2046d9a370d.webp",
-    "favicon": "/link-covers/fav/d7065656418137eb.webp",
-    "fetchedAt": "2026-09-17T09:29:52.467Z"
-  },
   "https://animejs.com/": {
     "hostname": "animejs.com",
     "description": "A fast, multipurpose and lightweight JavaScript animation library",
@@ -368,20 +354,6 @@
     "fetchedAt": "2026-09-17T09:34:17.400Z",
     "coverNote": "too large (0.5MB > 253.90625KB)"
   },
-  "https://unsplash.com/": {
-    "hostname": "unsplash.com",
-    "description": "Beautiful, free images and photos that you can download and use for any project. Better than any royalty free or stock photos.",
-    "publisher": "unsplash.com",
-    "logoUrl": "https://unsplash.com/apple-touch-icon.png",
-    "finalUrl": "https://unsplash.com/",
-    "ok": true,
-    "level": "cover",
-    "coverUrl": "https://images.unsplash.com/opengraph/1x1.png?mark=https%3A%2F%2Fimages.unsplash.com%2Fopengraph%2Flogo.png&mark-w=64&mark-align=top%2Cleft&mark-pad=50&h=630&w=1200&blend=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1773332611516-93826171cef2%3Fcrop%3Dfaces%252Cedges%26h%3D630%26w%3D1200%26blend%3D000000%26blend-mode%3Dnormal%26blend-alpha%3D10%26mark-w%3D424%26mark-align%3Dmiddle%252Ccenter%26mark%3Dhttps%253A%252F%252Fimages.unsplash.com%252Fopengraph%252Fwordmark.png%26auto%3Dformat%26fit%3Dcrop%26q%3D60%26ixid%3DM3wxMjA3fDF8MXxhbGx8MXx8fHx8fHx8MTc4OTYxNDA2Nnw%26ixlib%3Drb-4.1.0&blend-w=1&auto=format&fit=crop&q=60",
-    "title": "Beautiful Free Images & Pictures | Unsplash",
-    "cover": "/link-covers/cover-9b4522bb06ded766.webp",
-    "favicon": "/link-covers/fav/78540bbbd6600fd3.webp",
-    "fetchedAt": "2026-09-17T09:29:43.308Z"
-  },
   "https://v2.docusaurus.io/": {
     "hostname": "v2.docusaurus.io",
     "description": "An optimized site generator in React. Docusaurus helps you to move fast and write content. Build documentation websites, blogs, marketing pages, and more.",
@@ -396,20 +368,6 @@
     "cover": "/link-covers/cover-18238c69cd135314.webp",
     "favicon": "/link-covers/fav/c70c495263b618c8.webp",
     "fetchedAt": "2026-09-17T09:29:52.264Z"
-  },
-  "https://www.aiposthub.com/": {
-    "hostname": "www.aiposthub.com",
-    "description": "每日精選AI新聞、工具實測教學、技術趨勢與應用案例，讓你輕鬆掌握AI時代的知識與機會。",
-    "publisher": "AI郵報",
-    "logoUrl": "https://storage.ghost.io/c/5e/61/5e6189f0-c5e0-49a0-97b4-5eddd3f43c77/content/images/size/w256h256/2025/05/linkedin_profile_image.png",
-    "finalUrl": "https://www.aiposthub.com/",
-    "ok": true,
-    "level": "cover",
-    "coverUrl": "https://storage.ghost.io/c/5e/61/5e6189f0-c5e0-49a0-97b4-5eddd3f43c77/content/images/2025/09/AI-POST-Make-Tech-Fun.-Make-Make-Knowledge-Flow.-Make-Al-for-Everyone.--2--1.png",
-    "title": "AI郵報",
-    "cover": "/link-covers/cover-40a99c7fd8cf4335.webp",
-    "favicon": "/link-covers/fav/9ada9673deefda44.webp",
-    "fetchedAt": "2026-09-17T09:34:45.369Z"
   },
   "https://www.bilibili.com/video/BV12CaBzJEpG/?spm_id_from=333.1387.homepage.video_card.click&vd_source=b2479c8fc93065fb2f277cc423d009d2": {
     "hostname": "www.bilibili.com",
@@ -451,34 +409,6 @@
     "favicon": "/link-covers/fav/780b44e1db34aa63.webp",
     "fetchedAt": "2026-09-17T09:34:56.450Z",
     "coverNote": "blank screenshot"
-  },
-  "https://www.meshy.ai/zh/pricing": {
-    "hostname": "www.meshy.ai",
-    "description": "比较 Meshy 方案：Free、Pro、Studio 和 Enterprise，用于 AI 3D 模型生成。升级以获得更多积分和更快速度。免费开始。",
-    "publisher": "Meshy",
-    "logoUrl": "https://www.meshy.ai/icon3.png?icon3.2rgbsx6r7frix.png",
-    "finalUrl": "https://www.meshy.ai/zh/pricing",
-    "ok": true,
-    "level": "cover",
-    "coverUrl": "https://cdn.meshy.ai/landing-assets/og-images/website_og.webp",
-    "title": "Meshy 官方定价：免费、Pro、Studio 和企业版方案",
-    "cover": "/link-covers/cover-d15de6df1f9017b7.webp",
-    "favicon": "/link-covers/fav/e195c853e7220722.webp",
-    "fetchedAt": "2026-09-17T09:30:12.099Z"
-  },
-  "https://www.mittrchina.com/news": {
-    "hostname": "www.mittrchina.com",
-    "description": null,
-    "publisher": "www.mittrchina.com",
-    "logoUrl": null,
-    "finalUrl": "https://www.mittrchina.com/news",
-    "ok": true,
-    "level": "screenshot",
-    "coverUrl": "https://iad.microlink.io/nuqTxkSaiZG5AOmPGw02eVFUOwpBAOQE2uIVje9ZF1WHIQIpdHHF-cO7etW7M401DYlcZkHfrk8SJJW-gnrVKg.png",
-    "title": "www.mittrchina.com",
-    "cover": "/link-covers/screenshot-697ca0afabd633ca.webp",
-    "favicon": "/link-covers/fav/f660ecf97d7d9bb5.ico",
-    "fetchedAt": "2026-09-17T09:29:46.575Z"
   },
   "https://www.re1ife.top/": {
     "hostname": "www.re1ife.top",
@@ -537,24 +467,17 @@
     "fetchedAt": "2026-09-17T09:29:28.585Z"
   },
   "https://www.youtube.com/watch?v=2Q75zt-nSWI&list=PLAO1S3CZcKd41taCWshm4o10wm4PYstXD&index=2": {
-    "ok": false,
-    "error": "microlink: The request has been not processed. See the errors above to know why.",
     "hostname": "www.youtube.com",
-    "publisher": "www.youtube.com",
-    "title": null
-  },
-  "https://zeabur.com/zh-CN/": {
-    "hostname": "zeabur.com",
-    "description": "通过与 AI 对话，轻松将任何项目部署到云端",
-    "publisher": "Zeabur",
-    "logoUrl": "https://zeabur.com/android-chrome-192x192.png",
-    "finalUrl": "https://zeabur.com/zh-CN/",
+    "description": "The Traveler - Having a retro-futuristic atmosphere is at the heart…",
+    "publisher": "YouTube",
+    "logoUrl": "https://www.youtube.com/s/desktop/10f48ce7/img/favicon_144x144.png",
+    "finalUrl": "https://www.youtube.com/watch?v=2Q75zt-nSWI&list=PLAO1S3CZcKd41taCWshm4o10wm4PYstXD&index=2",
     "ok": true,
     "level": "cover",
-    "coverUrl": "https://cdn.zeabur.com/og/zh-CN.png?version=20250731",
-    "title": "Zeabur - 你的 AI DevOps 工程师",
-    "cover": "/link-covers/cover-bc2f6559e2d7033d.webp",
-    "favicon": "/link-covers/fav/208e6e51ffcc8074.webp",
-    "fetchedAt": "2026-09-17T11:26:19.096Z"
+    "coverUrl": "https://img.youtube.com/vi/2Q75zt-nSWI/maxresdefault.jpg",
+    "title": "Cronos: The New Dawn - The Traveler | Official Soundtrack by Arkadiusz Reikowski",
+    "cover": "/link-covers/cover-ac0291eea0146cb2.webp",
+    "favicon": "/link-covers/fav/d3b36bdecad651e2.webp",
+    "fetchedAt": "2026-12-27T02:55:57.967Z"
   }
 }

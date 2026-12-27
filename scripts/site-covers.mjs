@@ -24,6 +24,9 @@ const SITES = [
   { slug: 'openai-building-agents', url: 'https://developers.openai.com/tracks/building-agents' },
   { slug: 'mistral-ai', url: 'https://mistral.ai/' },
   { slug: 'freeegg-top', url: 'https://freeegg.top/' },
+  { slug: 'xiaohuanxiong', url: 'https://xiaohuanxiong.com/work/home?lang=zh' },
+  { slug: 'behance', url: 'https://www.behance.net/' },
+  { slug: 'dribbble', url: 'https://dribbble.com/' },
   { slug: 'designing-the-wait', url: 'https://chloemaillot.fr/writing/designing-the-wait' },
   { slug: 'motion-dev', url: 'https://motion.dev/' },
   { slug: 'recent-design', url: 'https://recent.design/' },
@@ -31,6 +34,9 @@ const SITES = [
   { slug: 'pinui-xyz', url: 'https://www.pinui.xyz/' },
   { slug: 'bencho-dev', url: 'https://bencho.dev/' },
   { slug: 'vibrant-design', url: 'https://vibrant.design/' },
+  { slug: 'meta-muse', url: 'https://muse.ai/', local: true },
+  { slug: 'hark-pro', url: 'https://hark.com/', local: true },
+  { slug: 'today-ai', url: 'https://todayai.cn/', local: true },
 ]
 
 const UA =
@@ -99,6 +105,11 @@ function imageWidth(file) {
 const thumUrl = (url) => `https://image.thum.io/get/width/960/crop/600/noanimate/${url}`
 
 async function resolveSource(site) {
+  const legacy = join(OUT_DIR, `${site.slug}.png`)
+  if (site.local && existsSync(legacy) && imageWidth(legacy) >= MIN_WIDTH) {
+    return { path: legacy, from: 'local logo png' }
+  }
+
   const reasons = []
   try {
     const res = await request(site.url)
@@ -115,7 +126,6 @@ async function resolveSource(site) {
   }
 
   // 旧版本地 PNG 通常就是当年抓的高清截图，优先复用
-  const legacy = join(OUT_DIR, `${site.slug}.png`)
   if (existsSync(legacy) && imageWidth(legacy) >= MIN_WIDTH) {
     return { path: legacy, from: 'legacy png' }
   }
