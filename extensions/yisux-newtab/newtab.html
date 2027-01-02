@@ -3,16 +3,103 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content="0;url=https://www.yisux.com/page" />
     <title>New Tab</title>
-    <style>
-      html,
-      body {
-        margin: 0;
-        background: #fff;
-      }
-    </style>
-    <script src="newtab.js"></script>
+    <link rel="stylesheet" href="newtab.css" />
+    <script src="newtab.js" defer></script>
   </head>
-  <body></body>
+  <body>
+    <header id="site-nav" class="site-nav">
+      <div class="site-nav-inner">
+        <a href="https://www.mcl39.com/" class="site-logo" aria-label="NousFlash 首页">
+          <img src="logo.svg" alt="NousFlash" class="site-logo-img" />
+        </a>
+        <nav class="site-nav-links" aria-label="主导航">
+          <a href="https://www.mcl39.com/" data-home>首页</a>
+          <a href="https://www.mcl39.com/vibex.html">VibeX</a>
+          <a href="https://github.com/lightyisu/yisupower" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <div class="nav-icon-group">
+            <button
+              id="refresh-btn"
+              type="button"
+              class="nav-icon-btn refresh-btn"
+              title="立即刷新缓存"
+              aria-label="立即刷新缓存"
+            >
+              <svg
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M13.5 8a5.5 5.5 0 1 1-1.35-3.6M13.5 3v2.6h-2.6" />
+              </svg>
+            </button>
+            <button
+              id="immersive-enter"
+              type="button"
+              class="nav-icon-btn"
+              title="隐藏导航，进入沉浸模式"
+              aria-label="隐藏导航，进入沉浸模式"
+              aria-pressed="false"
+            >
+              <svg
+                viewBox="0 0 16 16"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.5 6V3.5a1 1 0 0 1 1-1H6M10 2.5h2.5a1 1 0 0 1 1 1V6M13.5 10v2.5a1 1 0 0 1-1 1H10M6 13.5H3.5a1 1 0 0 1-1-1V10"
+                />
+              </svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <button
+      id="immersive-exit"
+      type="button"
+      class="immersive-exit"
+      title="退出沉浸模式 (Esc)"
+      aria-label="显示导航，退出沉浸模式"
+      hidden
+    >
+      <svg
+        viewBox="0 0 16 16"
+        width="15"
+        height="15"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M6 2.5V5a1 1 0 0 1-1 1H2.5M13.5 6H11a1 1 0 0 1-1-1V2.5M10 13.5V11a1 1 0 0 1 1-1h2.5M2.5 10H5a1 1 0 0 1 1 1v2.5"
+        />
+      </svg>
+    </button>
+
+    <main class="collection-main">
+      <aside class="collection-toc" aria-label="分类目录">
+        <nav class="toc-nav">
+          <ul id="toc-list" class="toc-list"></ul>
+        </nav>
+      </aside>
+      <div id="collection-content" class="collection-content"></div>
+    </main>
+  </body>
 </html>

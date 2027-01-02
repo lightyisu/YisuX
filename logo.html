@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NousFlash Logo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background-color: #f8e8c7;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .canvas {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 32px;
+      display: grid;
+      place-items: center;
+      background-color: #f8e8c7;
+      background-image:
+        linear-gradient(to right, rgba(255, 250, 238, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 250, 238, 0.55) 1px, transparent 1px);
+      background-size: 80px 80px;
+      background-position: center center;
+    }
+
+    .grain {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.04;
+      pointer-events: none;
+    }
+
+    .logo {
+      position: relative;
+      width: min(88vw, 760px);
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <!-- 可直接复制此 SVG 作为独立 Logo 使用（无任何外部字体依赖） -->
+    <svg
+      class="logo"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 3000 616"
+      shape-rendering="crispEdges"
+      role="img"
+      aria-label="NousFlash Logo"
+    >
+      <defs>
+        <clipPath id="bolt-clip">
+          <!-- Row 0 -->
+          <rect x="240" y="0" width="40" height="44" />
+          <!-- Row 1 -->
+          <rect x="200" y="44" width="80" height="44" />
+          <!-- Row 2 -->
+          <rect x="160" y="88" width="120" height="44" />
+          <!-- Rows 3-4 -->
+          <rect x="120" y="132" width="120" height="88" />
+          <!-- Row 5 -->
+          <rect x="80" y="220" width="320" height="44" />
+          <!-- Row 6 -->
+          <rect x="40" y="264" width="360" height="44" />
+          <!-- Row 7 -->
+          <rect x="0" y="308" width="360" height="44" />
+          <!-- Row 8 -->
+          <rect x="0" y="352" width="320" height="44" />
+          <!-- Rows 9-10 -->
+          <rect x="160" y="396" width="120" height="88" />
+          <!-- Row 11 -->
+          <rect x="120" y="484" width="120" height="44" />
+          <!-- Row 12 -->
+          <rect x="120" y="528" width="80" height="44" />
+          <!-- Row 13 -->
+          <rect x="120" y="572" width="40" height="44" />
+        </clipPath>
+      </defs>
+
+      <g id="bolt" clip-path="url(#bolt-clip)">
+        <!-- Band 1: Deep Red -->
+        <rect x="0" y="0" width="400" height="176" fill="#c82a21" />
+        <!-- Band 2: Red-Orange (ends inside Row 6 at y=293) -->
+        <rect x="0" y="176" width="400" height="117" fill="#ea5f28" />
+        <!-- Band 3: Orange -->
+        <rect x="0" y="293" width="400" height="103" fill="#f57f28" />
+        <!-- Band 4: Amber -->
+        <rect x="0" y="396" width="400" height="88" fill="#fea321" />
+        <!-- Band 5: Yellow -->
+        <rect x="0" y="484" width="400" height="132" fill="#febb1c" />
+      </g>
+
+      <g id="wordmark" fill="#2b1d14">
+        <g id="word-nous">
+          <!-- N -->
+          <rect x="510" y="108" width="90" height="60" />
+          <rect x="720" y="108" width="60" height="240" />
+          <rect x="510" y="168" width="120" height="60" />
+          <rect x="510" y="228" width="60" height="240" />
+          <rect x="600" y="228" width="60" height="60" />
+          <rect x="630" y="288" width="60" height="60" />
+          <rect x="660" y="348" width="120" height="60" />
+          <rect x="690" y="408" width="90" height="60" />
+          <!-- o -->
+          <rect x="870" y="198" width="180" height="30" />
+          <rect x="840" y="228" width="240" height="30" />
+          <rect x="840" y="258" width="60" height="150" />
+          <rect x="1020" y="258" width="60" height="150" />
+          <rect x="840" y="408" width="240" height="30" />
+          <rect x="870" y="438" width="180" height="30" />
+          <!-- u -->
+          <rect x="1140" y="198" width="60" height="210" />
+          <rect x="1320" y="198" width="60" height="180" />
+          <rect x="1290" y="378" width="90" height="30" />
+          <rect x="1140" y="408" width="240" height="30" />
+          <rect x="1170" y="438" width="120" height="30" />
+          <rect x="1320" y="438" width="60" height="30" />
+          <!-- s -->
+          <rect x="1470" y="198" width="180" height="30" />
+          <rect x="1440" y="228" width="240" height="30" />
+          <rect x="1440" y="258" width="60" height="30" />
+          <rect x="1470" y="288" width="180" height="30" />
+          <rect x="1500" y="318" width="180" height="30" />
+          <rect x="1620" y="348" width="60" height="60" />
+          <rect x="1440" y="408" width="240" height="30" />
+          <rect x="1470" y="438" width="180" height="30" />
+        </g>
+
+        <g id="word-flash">
+          <!-- F -->
+          <rect x="1740" y="108" width="240" height="60" />
+          <rect x="1740" y="168" width="60" height="90" />
+          <rect x="1740" y="258" width="210" height="60" />
+          <rect x="1740" y="318" width="60" height="150" />
+          <!-- l -->
+          <rect x="2040" y="108" width="60" height="360" />
+          <!-- a -->
+          <rect x="2190" y="198" width="180" height="30" />
+          <rect x="2160" y="228" width="240" height="30" />
+          <rect x="2340" y="258" width="60" height="30" />
+          <rect x="2190" y="288" width="210" height="30" />
+          <rect x="2160" y="318" width="240" height="30" />
+          <rect x="2160" y="348" width="60" height="60" />
+          <rect x="2340" y="348" width="60" height="30" />
+          <rect x="2310" y="378" width="90" height="30" />
+          <rect x="2160" y="408" width="240" height="30" />
+          <rect x="2190" y="438" width="120" height="30" />
+          <rect x="2340" y="438" width="60" height="30" />
+          <!-- s -->
+          <rect x="2490" y="198" width="180" height="30" />
+          <rect x="2460" y="228" width="240" height="30" />
+          <rect x="2460" y="258" width="60" height="30" />
+          <rect x="2490" y="288" width="180" height="30" />
+          <rect x="2520" y="318" width="180" height="30" />
+          <rect x="2640" y="348" width="60" height="60" />
+          <rect x="2460" y="408" width="240" height="30" />
+          <rect x="2490" y="438" width="180" height="30" />
+          <!-- h -->
+          <rect x="2760" y="108" width="60" height="120" />
+          <rect x="2850" y="198" width="120" height="30" />
+          <rect x="2760" y="228" width="240" height="30" />
+          <rect x="2760" y="258" width="90" height="30" />
+          <rect x="2940" y="258" width="60" height="210" />
+          <rect x="2760" y="288" width="60" height="180" />
+        </g>
+      </g>
+    </svg>
+
+    <svg class="grain" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <filter id="paper-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#paper-grain)" />
+    </svg>
+  </main>
+</body>
+</html>

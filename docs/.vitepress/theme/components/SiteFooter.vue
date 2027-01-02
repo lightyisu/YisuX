@@ -1,7 +1,7 @@
 <template>
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <span>© 2026 YisuX</span>
+      <a href="/nousflash" class="footer-brand" aria-label="进入 NousFlash 介绍页">© 2027 NousFlash</a>
       <a
         href="https://github.com/lightyisu/yisupower"
         target="_blank"
@@ -14,6 +14,7 @@
 
 <style scoped lang="scss">
 .site-footer {
+  --ink: #050505;
   --muted: #777777;
 
   font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -33,6 +34,7 @@
   a {
     color: var(--muted);
     text-decoration: none;
+    transition: color 150ms ease;
 
     &:hover {
       color: var(--ink);

@@ -5,11 +5,12 @@
     :aria-hidden="isImmersive || undefined"
   >
     <div class="site-nav-inner">
-      <a href="/" class="site-logo pill-dark" aria-label="YisuX 首页">YisuX</a>
+      <a href="/" class="site-logo" aria-label="NousFlash 首页">
+        <img src="/logo.svg" alt="NousFlash" class="site-logo-img" />
+      </a>
       <nav class="site-nav-links" aria-label="主导航">
         <a href="/" :class="{ active: active === 'home' }">首页</a>
         <a href="/vibex" :class="{ active: active === 'vibex' }">VibeX</a>
-        <a v-if="isDev" href="/icons" :class="{ active: active === 'icons' }">Icons</a>
         <a
           href="https://github.com/lightyisu/yisupower"
           target="_blank"
@@ -76,11 +77,8 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 
 defineProps<{
-  active?: "home" | "page" | "vibex" | "icons";
+  active?: "home" | "page" | "vibex";
 }>();
-
-// Icons 页只在开发模式下提供
-const isDev = import.meta.env.DEV;
 
 const IMMERSIVE_KEY = "yisux-immersive";
 const isImmersive = ref(false);
@@ -158,7 +156,24 @@ onBeforeUnmount(() => {
   gap: 24px;
 }
 
-// 黑色胶囊由全局 .pill-dark 提供（与「返回博客」按钮共用同一套样式）
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+
+  &:hover {
+    opacity: 0.78;
+  }
+}
+
+.site-logo-img {
+  display: block;
+  height: 30px;
+  width: auto;
+}
+
 .site-nav-links {
   display: flex;
   align-items: center;
@@ -273,6 +288,10 @@ onBeforeUnmount(() => {
     height: 66px;
   }
 
+  .site-logo-img {
+    height: 26px;
+  }
+
   .site-nav-links {
     gap: 18px;
 
@@ -289,6 +308,7 @@ onBeforeUnmount(() => {
 
 @media (prefers-reduced-motion: reduce) {
   .site-nav,
+  .site-logo,
   .immersive-btn,
   .immersive-exit,
   .immersive-fade-enter-active,

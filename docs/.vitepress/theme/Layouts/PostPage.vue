@@ -4,7 +4,7 @@
 
     <VibexPage v-else-if="frontmatter.layout === 'vibex'" />
 
-    <IconsPage v-else-if="IconsPage && frontmatter.layout === 'icons'" />
+    <NousFlashLanding v-else-if="frontmatter.layout === 'landing'" />
 
     <div v-else-if="frontmatter.layout === 'home'">
       <MyHome />
@@ -47,21 +47,17 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent } from "vue";
+import { computed } from "vue";
 import MyHome from "../components/MyHome.vue";
 import CollectionPage from "../components/CollectionPage.vue";
 import VibexPage from "../components/VibexPage.vue";
+import NousFlashLanding from "../components/NousFlashLanding.vue";
 import SiteNav from "../components/SiteNav.vue";
 import SiteFooter from "../components/SiteFooter.vue";
 import { useData } from "vitepress";
 import { data as posts, type Post } from "../utils/posts.data.mts";
 
 const { page, frontmatter } = useData();
-
-// Icons 页只在开发模式下加载，生产包不含该组件与图标清单
-const IconsPage = import.meta.env.DEV
-  ? defineAsyncComponent(() => import("../components/IconsPage.vue"))
-  : null;
 
 function normalizeUrl(url: string): string {
   let result = url;
@@ -133,6 +129,22 @@ function formatDateCN(date: string) {
     font-weight: 600;
     line-height: 1.25;
     letter-spacing: -0.02em;
+  }
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 0.6em;
+      height: 0.92em;
+      margin-right: 0.35em;
+      vertical-align: -0.1em;
+      background: url("/bolt.svg") center / contain no-repeat;
+    }
   }
 
   h1 {

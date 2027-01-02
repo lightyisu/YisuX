@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "YisuX New Tab",
-  "version": "1.0.0",
-  "description": "新建标签页自动跳转到 https://www.yisux.com/page",
+  "version": "1.1.0",
+  "description": "秒开缓存 + 后台自动同步的新标签页，数据同步自 https://www.mcl39.com/page.html",
+  "host_permissions": ["https://www.mcl39.com/*", "https://mcl39.com/*"],
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   }

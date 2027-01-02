@@ -2,7 +2,6 @@ import { defineConfig } from "vitepress";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { linkCard } from "./markdown/link-card";
-import { keywordIcon, readKeywordIcons } from "./markdown/keyword-icon";
 
 function linkMeta() {
   try {
@@ -15,11 +14,11 @@ function linkMeta() {
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: "YisuX-lightyisu的个人博客",
-  description: "blog",
-
-  // Icons 页只供开发时查看图标库，生产构建不生成
-  srcExclude: process.env.NODE_ENV === "production" ? ["icons.md"] : [],
+  title: "NousFlash 想法博客",
+  description: "NousFlash 想法博客，关于技术与日常 by lightyisu",
+  head: [
+    ["link", { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
+  ],
 
   vite: {
     ssr: {
@@ -45,7 +44,6 @@ export default defineConfig({
     codeTransformers: [],
     config(md) {
       linkCard(md, linkMeta());
-      keywordIcon(md, readKeywordIcons());
     },
   },
 });

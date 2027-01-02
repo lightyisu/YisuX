@@ -23,7 +23,7 @@
         <p v-for="credit in credits" :key="credit.href" class="vibex-credit">
           {{ credit.label }}
           <a :href="credit.href" target="_blank" rel="noopener noreferrer"
-            ><img class="vibex-credit-logo" src="/icons/claude.svg" alt="" aria-hidden="true" />{{ credit.name }}</a
+            ><img class="vibex-credit-logo" src="/claude-icon.svg" alt="" aria-hidden="true" />{{ credit.name }}</a
           >
         </p>
       </div>

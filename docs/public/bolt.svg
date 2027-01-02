@@ -1,0 +1,50 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="400" height="616"
+  viewBox="0 0 400 616"
+  shape-rendering="crispEdges"
+  role="img"
+  aria-label="NousFlash Bolt"
+>
+  <defs>
+    <clipPath id="bolt-clip">
+      <!-- Row 0 -->
+      <rect x="240" y="0" width="40" height="44" />
+      <!-- Row 1 -->
+      <rect x="200" y="44" width="80" height="44" />
+      <!-- Row 2 -->
+      <rect x="160" y="88" width="120" height="44" />
+      <!-- Rows 3-4 -->
+      <rect x="120" y="132" width="120" height="88" />
+      <!-- Row 5 -->
+      <rect x="80" y="220" width="320" height="44" />
+      <!-- Row 6 -->
+      <rect x="40" y="264" width="360" height="44" />
+      <!-- Row 7 -->
+      <rect x="0" y="308" width="360" height="44" />
+      <!-- Row 8 -->
+      <rect x="0" y="352" width="320" height="44" />
+      <!-- Rows 9-10 -->
+      <rect x="160" y="396" width="120" height="88" />
+      <!-- Row 11 -->
+      <rect x="120" y="484" width="120" height="44" />
+      <!-- Row 12 -->
+      <rect x="120" y="528" width="80" height="44" />
+      <!-- Row 13 -->
+      <rect x="120" y="572" width="40" height="44" />
+    </clipPath>
+  </defs>
+
+  <g id="bolt" clip-path="url(#bolt-clip)">
+    <!-- Band 1: Deep Red -->
+    <rect x="0" y="0" width="400" height="176" fill="#c82a21" />
+    <!-- Band 2: Red-Orange (ends inside Row 6 at y=293) -->
+    <rect x="0" y="176" width="400" height="117" fill="#ea5f28" />
+    <!-- Band 3: Orange -->
+    <rect x="0" y="293" width="400" height="103" fill="#f57f28" />
+    <!-- Band 4: Amber -->
+    <rect x="0" y="396" width="400" height="88" fill="#fea321" />
+    <!-- Band 5: Yellow -->
+    <rect x="0" y="484" width="400" height="132" fill="#febb1c" />
+  </g>
+</svg>

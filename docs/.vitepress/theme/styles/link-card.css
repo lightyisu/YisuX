@@ -1,105 +1,153 @@
 /* 网页名片：由 markdown/link-card.ts 生成的静态结构
-   简洁的圆角矩形卡片：1px 细边 + 12px 圆角，无阴影、无渐变、无封面图 */
+   竖向氛围卡片：favicon 高斯模糊作底 + 1px 细边 + 12px 圆角，无箭头、无底部网址、无下划线 */
 
 .vp-link-card {
-  margin: 20px 0;
+  width: min(260px, 100%);
+  margin: 24px 0;
 }
 
-.vlc-label {
-  margin: 0 0 8px 2px;
-  font-size: 13px;
-  line-height: 1.4;
-  color: #777777;
+.vp-link-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 244px));
+  gap: 16px 14px;
+  margin: 24px 0;
+}
+
+.vp-link-card-grid .vp-link-card {
+  width: auto;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.vp-link-card-grid .vlc {
+  flex: 1;
 }
 
 .vlc {
-  display: block;
-  padding: 16px 18px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 248px;
+  padding: 20px;
   border: 1px solid #dedede;
   border-radius: 12px;
-  background: transparent;
+  background: #ffffff;
   text-decoration: none !important;
-  transition: border-color 0.15s ease;
+  transition:
+    border-color 150ms ease,
+    transform 180ms ease;
 }
 
 .vlc:hover {
   border-color: #050505;
+  transform: translateY(-2px);
+  text-decoration: none !important;
+}
+
+.vlc-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vlc-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.22) 48%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* PostPage.vue 有全局 `.post-content img { height: auto; margin: 2em 0; border-radius: 12px }`，
+   提高选择器权重以压过它 */
+.vp-link-card .vlc .vlc-bg img.vlc-bg-img {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 68%;
+  height: 68%;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  display: block;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  filter: blur(6px) saturate(1.2);
+  opacity: 0.3;
+  transition:
+    opacity 200ms ease,
+    transform 240ms ease;
+}
+
+.vlc:hover .vlc-bg img.vlc-bg-img {
+  opacity: 0.4;
+  transform: translate(-50%, -50%) scale(1.06);
 }
 
 .vlc-body {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
   min-width: 0;
-}
-
-.vlc-site {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-  font-size: 13px;
-  line-height: 1.4;
-  color: #777777;
-}
-
-/* PostPage.vue 有全局 `.post-content img { height: auto; margin: 1.2em 0 }`，
-   选择器需压过它，否则 favicon 被 margin 顶出空白 */
-.vp-link-card .vlc .vlc-site img.vlc-fav {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  margin: 0;
-  border-radius: 4px;
-  object-fit: contain;
-}
-
-.vlc-site-name,
-.vlc-path {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.vlc-path {
-  max-width: 46%;
-  opacity: 0.7;
 }
 
 .vlc-title {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.035em;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.025em;
   color: #050505;
-}
-
-.vlc:hover .vlc-title {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 
 .vlc-desc {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-size: 15px;
-  line-height: 1.6;
-  color: #777777;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #555555;
 }
 
 @media (max-width: 640px) {
-  .vp-link-card {
-    margin: 18px 0;
+  .vp-link-card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   }
 
   .vlc {
-    padding: 14px 16px;
+    min-height: 220px;
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vlc,
+  .vp-link-card .vlc .vlc-bg img.vlc-bg-img {
+    transition: none;
+  }
+
+  .vlc:hover {
+    transform: none;
+  }
+
+  .vlc:hover .vlc-bg img.vlc-bg-img {
+    transform: translate(-50%, -50%);
   }
 }

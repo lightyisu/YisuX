@@ -201,6 +201,26 @@
             </div>
           </a>
         </article>
+
+        <article class="site-card">
+          <a
+            href="https://www.nowcoder.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="打开 牛客网（新窗口）"
+          >
+            <SiteCover slug="nowcoder" alt="牛客网 网站封面" />
+            <div class="site-title">
+              <img
+                :src="nowcoderFavicon"
+                alt=""
+                aria-hidden="true"
+                @error="useFaviconFallback($event, 'nowcoder.com')"
+              />
+              <h2>牛客网</h2>
+            </div>
+          </a>
+        </article>
         </div>
       </section>
 
@@ -239,6 +259,26 @@
                   @error="useFaviconFallback($event, 'xiaohuanxiong.com')"
                 />
                 <h2>商汤小浣熊</h2>
+              </div>
+            </a>
+          </article>
+
+          <article class="site-card">
+            <a
+              href="https://www.aipromonow.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="打开 AI Promo Now（新窗口）"
+            >
+              <SiteCover slug="aipromonow" alt="AI Promo Now 网站封面" />
+              <div class="site-title">
+                <img
+                  :src="aiPromoNowFavicon"
+                  alt=""
+                  aria-hidden="true"
+                  @error="useFaviconFallback($event, 'aipromonow.com')"
+                />
+                <h2>AI Promo Now</h2>
               </div>
             </a>
           </article>
@@ -288,45 +328,6 @@
               </div>
             </a>
           </article>
-          <article class="site-card">
-            <a
-              href="https://chloemaillot.fr/writing/designing-the-wait"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="打开 Designing the Wait（新窗口）"
-            >
-              <SiteCover slug="designing-the-wait" alt="Designing the Wait 文章封面" />
-              <div class="site-title">
-                <img
-                  :src="designingWaitFavicon"
-                  alt=""
-                  aria-hidden="true"
-                  @error="useFaviconFallback($event, 'chloemaillot.fr')"
-                />
-                <h2>Designing the Wait</h2>
-              </div>
-            </a>
-          </article>
-
-          <article class="site-card">
-            <a
-              href="https://motion.dev/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="打开 Motion（新窗口）"
-            >
-              <SiteCover slug="motion-dev" alt="Motion 网站封面" />
-              <div class="site-title">
-                <img
-                  :src="motionFavicon"
-                  alt=""
-                  aria-hidden="true"
-                  @error="useFaviconFallback($event, 'motion.dev')"
-                />
-                <h2>Motion</h2>
-              </div>
-            </a>
-          </article>
 
           <article class="site-card">
             <a
@@ -344,66 +345,6 @@
                   @error="useFaviconFallback($event, 'recent.design')"
                 />
                 <h2>Recent</h2>
-              </div>
-            </a>
-          </article>
-
-          <article class="site-card">
-            <a
-              href="https://toolcraft.sh/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="打开 Toolcraft（新窗口）"
-            >
-              <SiteCover slug="toolcraft-sh" alt="Toolcraft 网站封面" />
-              <div class="site-title">
-                <img
-                  :src="toolcraftFavicon"
-                  alt=""
-                  aria-hidden="true"
-                  @error="useFaviconFallback($event, 'toolcraft.sh')"
-                />
-                <h2>Toolcraft</h2>
-              </div>
-            </a>
-          </article>
-
-          <article class="site-card">
-            <a
-              href="https://www.pinui.xyz/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="打开 Pin UI（新窗口）"
-            >
-              <SiteCover slug="pinui-xyz" alt="Pin UI 网站封面" />
-              <div class="site-title">
-                <img
-                  :src="pinUiFavicon"
-                  alt=""
-                  aria-hidden="true"
-                  @error="useFaviconFallback($event, 'pinui.xyz')"
-                />
-                <h2>Pin UI</h2>
-              </div>
-            </a>
-          </article>
-
-          <article class="site-card">
-            <a
-              href="https://bencho.dev/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="打开 Bencho（新窗口）"
-            >
-              <SiteCover slug="bencho-dev" alt="Bencho 网站封面" />
-              <div class="site-title">
-                <img
-                  :src="benchoFavicon"
-                  alt=""
-                  aria-hidden="true"
-                  @error="useFaviconFallback($event, 'bencho.dev')"
-                />
-                <h2>Bencho</h2>
               </div>
             </a>
           </article>
@@ -522,18 +463,13 @@ const lobstersFavicon = faviconUrl("https://lobste.rs/");
 const hackerNewsFavicon = faviconUrl("https://news.ycombinator.com/");
 const openaiBuildingAgentsFavicon = faviconUrl("https://developers.openai.com/");
 const mistralFavicon = faviconUrl("https://mistral.ai/");
+const nowcoderFavicon = faviconUrl("https://www.nowcoder.com/");
 const freeEggFavicon = faviconUrl("https://freeegg.top/");
 const xiaohuanxiongFavicon = faviconUrl("https://xiaohuanxiong.com/");
+const aiPromoNowFavicon = faviconUrl("https://www.aipromonow.com/");
 const behanceFavicon = faviconUrl("https://www.behance.net/");
 const dribbbleFavicon = faviconUrl("https://dribbble.com/");
-const designingWaitFavicon = faviconUrl(
-  "https://chloemaillot.fr/",
-);
-const motionFavicon = faviconUrl("https://motion.dev/");
 const recentFavicon = faviconUrl("https://recent.design/");
-const toolcraftFavicon = faviconUrl("https://toolcraft.sh/");
-const pinUiFavicon = faviconUrl("https://www.pinui.xyz/");
-const benchoFavicon = faviconUrl("https://bencho.dev/");
 const vibrantFavicon = faviconUrl("https://vibrant.design/");
 const museFavicon = faviconUrl("https://muse.ai/");
 const harkProFavicon = faviconUrl("https://hark.com/");

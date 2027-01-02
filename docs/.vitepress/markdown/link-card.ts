@@ -22,16 +22,6 @@ const hostOf = (u) => {
   }
 }
 
-const pathOf = (u) => {
-  try {
-    const { pathname, search } = new URL(u)
-    const p = `${pathname}${search}`
-    return p === '/' ? '' : p
-  } catch {
-    return ''
-  }
-}
-
 // 段落里只有一个链接、且链接文字就是该 URL 本身时才算裸链接
 function parseBareLink(children) {
   if (children.some((t) => t.type === 'image')) return null
@@ -66,28 +56,22 @@ function parseBareLink(children) {
   return { href, label }
 }
 
-function render(href, m, label) {
+function render(href, m) {
   const host = m.hostname || hostOf(href)
-  const site = m.publisher || host
   const raw = String(m.title ?? '').trim()
-  // 目标站被反爬时 microlink 会把查询串当标题，退回域名 + 路径
+  // 目标站被反爬时 microlink 会把查询串当标题，退回域名
   const usable = !!raw && !/^[/?#.\s]/.test(raw)
   const title = usable ? raw : host.replace(/^www\./i, '') || href
-  const path = !m.ok || !usable ? pathOf(href) : ''
-  const dupSite = !usable || title === site || title === host
-  const siteLine = m.favicon || path || !dupSite ? `
-        <div class="vlc-site">
-          ${m.favicon ? `<img class="vlc-fav" src="${esc(m.favicon)}" alt="" aria-hidden="true">` : ''}
-          ${dupSite ? '' : `<span class="vlc-site-name">${esc(site)}</span>`}
-          ${path ? `<span class="vlc-path">${esc(path)}</span>` : ''}
-        </div>` : ''
-  const inner = `
-      <div class="vlc-body">${siteLine}
+
+  const bg = m.favicon
+    ? `\n      <span class="vlc-bg" aria-hidden="true"><img class="vlc-bg-img" src="${esc(m.favicon)}" alt=""></span>`
+    : ''
+
+  return `<div class="vp-link-card"><a class="vlc" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${bg}
+      <div class="vlc-body">
         <div class="vlc-title">${esc(title)}</div>
         ${m.description ? `<div class="vlc-desc">${esc(m.description)}</div>` : ''}
-      </div>`
-
-  return `<div class="vp-link-card">${label ? `<div class="vlc-label">${esc(label)}</div>` : ''}<a class="vlc" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${inner}
+      </div>
     </a>
   </div>`
 }
@@ -112,8 +96,25 @@ export function linkCard(md, store) {
       if (!meta) continue
 
       const html = new state.Token('html_block', '', 0)
-      html.content = `${render(parsed.href, meta, parsed.label)}\n`
+      html.content = `${render(parsed.href, meta)}\n`
+      html.meta = { linkCard: true }
       tokens.splice(i, 3, html)
+    }
+
+    // 连续出现 2 张及以上名片时自动包成网格，横向并排展示竖向卡片
+    for (let i = 0; i < tokens.length; i++) {
+      if (!tokens[i].meta?.linkCard) continue
+      let j = i + 1
+      while (j < tokens.length && tokens[j].meta?.linkCard) j++
+      if (j - i >= 2) {
+        const openGrid = new state.Token('html_block', '', 0)
+        openGrid.content = '<div class="vp-link-card-grid">\n'
+        const closeGrid = new state.Token('html_block', '', 0)
+        closeGrid.content = '</div>\n'
+        tokens.splice(j, 0, closeGrid)
+        tokens.splice(i, 0, openGrid)
+        i = j + 1
+      }
     }
   })
 }
